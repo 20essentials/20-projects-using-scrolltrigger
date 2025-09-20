@@ -1,0 +1,212 @@
+---
+import { baseUrl } from '@/utils/functions';
+import AmTitulo from './AmTitulo.astro';
+
+const arrayCards = [
+  {
+    title: 'Two Stages',
+    repo: 'https://github.com/20essentials/project-1172',
+    localImage: '/assets/project-1172.avif',
+    id: '001'
+  },
+  {
+    title: 'Desintegration',
+    repo: 'https://github.com/20essentials/project-1162',
+    localImage: '/assets/project-1162.avif',
+    id: '002'
+  },
+  {
+    title: 'Engines',
+    repo: 'https://github.com/20essentials/project-1164',
+    localImage: '/assets/project-1164.avif',
+    id: '003'
+  },
+  {
+    title: 'Goteo',
+    repo: 'https://github.com/20essentials/project-1166',
+    localImage: '/assets/project-1166.avif',
+    id: '004'
+  },
+  {
+    title: 'Hue Rotate',
+    repo: 'https://github.com/20essentials/project-1062',
+    localImage: '/assets/project-1062.avif',
+    id: '005'
+  },
+  {
+    title: 'Scroll Slider',
+    repo: 'https://github.com/20essentials/project-1171',
+    localImage: '/assets/project-1171.avif',
+    id: '006'
+  },
+  {
+    title: 'Tractor',
+    repo: 'https://github.com/20essentials/project-1176',
+    localImage: '/assets/project-1176.avif',
+    id: '007'
+  },
+  {
+    title: 'Map Indicator',
+    repo: 'https://github.com/20essentials/project-1186',
+    localImage: '/assets/project-1186.avif',
+    id: '008'
+  },
+  {
+    title: 'Escape',
+    repo: 'https://github.com/20essentials/project-1190',
+    localImage: '/assets/project-1190.avif',
+    id: '009'
+  },
+  {
+    title: 'Path On Scroll',
+    repo: 'https://github.com/20essentials/project-1191',
+    localImage: '/assets/project-1191.avif',
+    id: '010'
+  },
+  {
+    title: 'Grid Scroll Effect',
+    repo: 'https://github.com/20essentials/project-1193',
+    localImage: '/assets/project-1193.avif',
+    id: '011'
+  },
+  {
+    title: 'Flip Scrub',
+    repo: 'https://github.com/20essentials/project-1194',
+    localImage: '/assets/project-1194.avif',
+    id: '012'
+  },
+  {
+    title: 'Little Book',
+    repo: 'https://github.com/20essentials/project-1196',
+    localImage: '/assets/project-1196.avif',
+    id: '013'
+  },
+  {
+    title: 'Delicious Donuts',
+    repo: 'https://github.com/20essentials/project-1198',
+    localImage: '/assets/project-1198.avif',
+    id: '014'
+  },
+  {
+    title: 'Duda',
+    repo: 'https://github.com/20essentials/project-1202',
+    localImage: '/assets/project-1202.avif',
+    id: '015'
+  },
+  {
+    title: 'Tweening Parallax',
+    repo: 'https://github.com/20essentials/project-1204',
+    localImage: '/assets/project-1204.avif',
+    id: '016'
+  },
+  {
+    title: 'Tree',
+    repo: 'https://github.com/20essentials/project-1207',
+    localImage: '/assets/project-1207.avif',
+    id: '017'
+  },
+  {
+    title: 'Slider Botx',
+    repo: 'https://github.com/20essentials/project-1209',
+    localImage: '/assets/project-1209.avif',
+    id: '018'
+  },
+  {
+    title: 'Highlight Text',
+    repo: 'https://github.com/20essentials/project-1211',
+    localImage: '/assets/project-1211.avif',
+    id: '019'
+  },
+  {
+    title: 'Reven',
+    repo: 'https://github.com/20essentials/project-1215',
+    localImage: '/assets/project-1215.avif',
+    id: '020'
+  }
+];
+
+const newArray = Array.from({ length: 28 }, (_, i) => {
+  return arrayCards[i % arrayCards.length];
+});
+---
+
+<section class='slider-section'>
+  <div class='wheel'>
+    {
+      newArray.map(({ id, localImage, repo, title }) => (
+        <div class='wheel__card' data-anchor={repo}>
+          <img src={baseUrl(localImage)} />
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<AmTitulo />
+
+<div class='scroll-down'>Scroll down<div class='arrow'></div></div>
+
+<script>
+  //@ts-nocheck
+  import gsap from 'gsap';
+  import ScrollTrigger from 'gsap/ScrollTrigger';
+  import Draggable from 'gsap/Draggable';
+  gsap.registerPlugin(ScrollTrigger, Draggable);
+
+  let wheel = document.querySelector('.wheel');
+  let images = gsap.utils.toArray('.wheel__card');
+
+  gsap.to('.arrow', { y: '0.6vmax', ease: 'power1.inOut', repeat: -1, yoyo: true });
+
+  function setup() {
+    let radius = wheel.offsetWidth / 2;
+    let center = wheel.offsetWidth / 2;
+    let total = images.length;
+    let slice = (2 * Math.PI) / total;
+
+    images.forEach((item, i) => {
+      let angle = i * slice;
+
+      let x = center + radius * Math.sin(angle);
+      let y = center - radius * Math.cos(angle);
+
+      gsap.set(item, {
+        rotation: angle + '_rad',
+        xPercent: -50,
+        yPercent: -50,
+        x: x,
+        y: y
+      });
+    });
+  }
+
+  setup();
+
+  window.addEventListener('resize', setup);
+
+  gsap.to('.wheel', {
+    rotate: () => -360,
+    ease: 'none',
+    duration: images.length,
+    scrollTrigger: {
+      start: 0,
+      end: 'max',
+      scrub: 1,
+      snap: 1 / images.length,
+      invalidateOnRefresh: true
+    }
+  });
+
+  Draggable.create('.wheel', {
+    type: 'rotation',
+    inertia: true,
+    snap: {
+      rotation: gsap.utils.snap(360 / images.length)
+    },
+    onClick: (e: Dragabble) => {
+      const target = e.target;
+      const anchor = target.dataset.anchor;
+      if (anchor) window.open(anchor, '_blank');
+    }
+  });
+</script>

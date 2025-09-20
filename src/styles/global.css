@@ -1,0 +1,153 @@
+:root {
+  --gradient: linear-gradient(to bottom, #16a1ae, transparent);
+}
+
+body {
+  --sb-track-color: linear-gradient(to bottom, #890c46, #3c0226);
+  --sb-thumb-color: var(--gradient);
+  --sb-size: 0.7vmax;
+  position: relative;
+}
+
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+a,
+button,
+img {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+button {
+  background-color: transparent;
+  border: none;
+  outline: none;
+}
+
+body {
+  min-height: 100vh;
+  height: max-content;
+  width: 100%;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/***************************SCROLL***************************/
+
+body::-webkit-scrollbar {
+  width: var(--sb-size);
+}
+
+body::-webkit-scrollbar-track {
+  background: var(--sb-track-color);
+}
+
+body::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-color);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  body {
+    scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
+  }
+}
+
+body {
+  padding: 0;
+  margin: 0;
+  height: 600vh;
+  width: 100%;
+  color: white;
+}
+
+.slider-section {
+  height: 22vh;
+  bottom: 0;
+  position: fixed;
+  width: 100%;
+}
+
+h1 {
+  font-size: 10vmax;
+}
+
+.wheel {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 300vw;
+  height: 300vw;
+  max-width: 130.21vmax;
+  max-height: 130.21vmax;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.wheel__card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6%;
+  max-width: 13.02vmax;
+  aspect-ratio: 1 / 1;
+  cursor: pointer;
+  scale: 1.4;
+}
+
+img {
+  width: 100%;
+  pointer-events: none;
+  z-index: 999;
+  cursor: pointer;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.header img {
+  width: 40vw;
+  height: 40vw;
+  max-height: 22.79vmax;
+  max-width: 22.79vmax;
+}
+
+.scroll-down {
+  position: fixed;
+  bottom: 1.3vmax;
+  left: 50%;
+  transform: translate(-50%, 0);
+  color: white;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 1vmax;
+  font-family: Tahoma, Geneva, Verdana, Geneva, Tahoma, sans-serif;
+  overflow: visible;
+}
+
+.scroll-down .arrow {
+  position: relative;
+  top: 0px;
+  margin: 0 auto;
+  width: 0.98vmax;
+  height: 0.98vmax;
+  filter: invert(1);
+  background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPHBhdGggZmlsbD0iYmxhY2siIGQ9Ik00ODMuMiwxOTIuMmMtMjAuNS0yMC41LTUzLjUtMjAuOC03My43LTAuNkwyNTcsMzQ0LjFMMTA0LjUsMTkxLjZjLTIwLjItMjAuMi01My4yLTE5LjktNzMuNywwLjYKCWMtMjAuNSwyMC41LTIwLjgsNTMuNS0wLjYsNzMuN2wxOTAsMTkwYzEwLjEsMTAuMSwyMy40LDE1LjEsMzYuOCwxNWMxMy4zLDAuMSwyNi43LTQuOSwzNi44LTE1bDE5MC0xOTAKCUM1MDMuOSwyNDUuNyw1MDMuNywyMTIuNyw0ODMuMiwxOTIuMnoiLz4KPC9zdmc+);
+  background-size: contain;
+}
